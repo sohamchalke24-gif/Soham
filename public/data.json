@@ -1,0 +1,22 @@
+[
+{
+    "name":"Venom",
+    "age":25,
+    "location":"Thane",   
+    "profile":"/images/img1.jpg"
+},
+
+{
+    "name":"Veronica",
+    "age":23,
+    "location":"Vasai",
+    "profile":"/images/batman.jpg"
+},
+{
+    "name":"Tony",
+    "age":76,
+    "location":"Versova",
+    "profile":"/images/jethalal.jpg"
+}
+
+]
