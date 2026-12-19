@@ -105,6 +105,16 @@ Replace `model/model.json` with your own trusted trained artifact and exact prep
 
 See `MODEL_CARD.md` for model limitations and replacement requirements.
 
+## Deployed application
+
+- Public API: https://soham-35g8.onrender.com
+- API health: https://soham-35g8.onrender.com/health
+- API documentation: https://soham-35g8.onrender.com/docs
+- Public Streamlit UI: https://soham-ui.onrender.com
+- GitHub repository: https://github.com/sohamchalke24-gif/Soham
+
+The live API is running the included educational `toy-churn-1` artifact. Replace it with the user's validated trained model before presenting real retention predictions.
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
