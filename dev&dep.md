@@ -383,7 +383,7 @@ This repository already has `render.yaml` for API container deployment. Existing
 - API: `https://soham-35g8.onrender.com`
 - Streamlit: `https://soham-ui.onrender.com`
 
-Existing Render services were live-checked: API health/readiness/prediction succeeded and Streamlit returned HTTP 200. A GitHub push also triggered a Production deployment record for the commit, but its generated Vercel URL redirects to Vercel SSO; public access to that deployment is not available from an unauthenticated browser.
+Existing Render services were live-checked: API health/readiness/prediction succeeded and Streamlit returned HTTP 200. GitHub triggered a successful Vercel Production deployment for the pushed commit. Its unique deployment URL redirects to Vercel SSO, but the project's stable production alias `https://soham-gamma.vercel.app` is public and serves the portfolio. No SSO policy was weakened.
 
 Render API settings:
 
@@ -516,7 +516,8 @@ and Docker/runtime usage confirm removal is safe. Preserve test dependencies.
 - [x] Existing Render API/UI availability re-tested.
 - [x] Changes committed and pushed to `main`; GitHub Actions CI succeeded.
 - [x] Production deployment record created for the pushed commit.
-- [ ] Public access to the generated Vercel deployment verified (currently Vercel SSO-protected).
+- [x] Public access verified through stable production domain `https://soham-gamma.vercel.app` (HTTP 200 and portfolio content).
+- [ ] Unique per-deployment preview URL remains SSO-protected; this is intentional and not required for public production access.
 - [ ] Render services redeployed to the new commit (existing Render API/UI remain live; no new Render deploy was confirmed).
 - [x] NPM advisories resolved.
 
@@ -538,6 +539,7 @@ and Docker/runtime usage confirm removal is safe. Preserve test dependencies.
 - Render Streamlit: HTTP 200 verified
 - `npm audit --omit=dev`: no vulnerabilities
 - GitHub Actions CI for commit `965b7107da3c62aacc42b76b659a63d82d28c880`: success
-- GitHub deployment status: success, but generated Vercel URL requires SSO and returned HTTP 302
+- GitHub deployment status: success; unique deployment URL returns HTTP 302 to SSO
+- Vercel stable production alias: `https://soham-gamma.vercel.app` returned HTTP 200 and rendered the portfolio
 
-Updated code is pushed and the GitHub-triggered deployment completed, but that deployment URL is SSO-protected. Existing Render services remain accessible and tested; the new commit has not been confirmed on Render.
+Updated code is pushed and its Vercel Production deployment completed. The per-deployment preview URL requires SSO, while the stable public production alias is accessible. Existing Render API/UI services remain accessible and tested; deployment of this new commit to Render was not confirmed.

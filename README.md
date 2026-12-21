@@ -100,6 +100,7 @@ GitHub Actions workflow `.github/workflows/ci.yml` installs Python dependencies,
 
 Existing public URLs (verify before sharing):
 
+- Portfolio: https://soham-gamma.vercel.app
 - API: https://soham-35g8.onrender.com
 - Streamlit: https://soham-ui.onrender.com
 - API docs: https://soham-35g8.onrender.com/docs
