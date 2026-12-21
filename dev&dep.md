@@ -383,7 +383,7 @@ This repository already has `render.yaml` for API container deployment. Existing
 - API: `https://soham-35g8.onrender.com`
 - Streamlit: `https://soham-ui.onrender.com`
 
-These existing services were live-checked during this work: API health/readiness/prediction succeeded and Streamlit returned HTTP 200. This does not mean the modified local code was redeployed.
+Existing Render services were live-checked: API health/readiness/prediction succeeded and Streamlit returned HTTP 200. A GitHub push also triggered a Production deployment record for the commit, but its generated Vercel URL redirects to Vercel SSO; public access to that deployment is not available from an unauthenticated browser.
 
 Render API settings:
 
@@ -514,7 +514,10 @@ and Docker/runtime usage confirm removal is safe. Preserve test dependencies.
 - [x] Isolated Docker end-to-end workflow verified.
 - [x] CORS need assessed: not needed for current server-to-server Streamlit flow.
 - [x] Existing Render API/UI availability re-tested.
-- [ ] Modified code newly deployed to production (not done; publishing requires an explicit push/deploy action).
+- [x] Changes committed and pushed to `main`; GitHub Actions CI succeeded.
+- [x] Production deployment record created for the pushed commit.
+- [ ] Public access to the generated Vercel deployment verified (currently Vercel SSO-protected).
+- [ ] Render services redeployed to the new commit (existing Render API/UI remain live; no new Render deploy was confirmed).
 - [x] NPM advisories resolved.
 
 ### Actual test results
@@ -534,5 +537,7 @@ and Docker/runtime usage confirm removal is safe. Preserve test dependencies.
 - Render API: `/health`, `/ready`, and valid `/predict` verified
 - Render Streamlit: HTTP 200 verified
 - `npm audit --omit=dev`: no vulnerabilities
+- GitHub Actions CI for commit `965b7107da3c62aacc42b76b659a63d82d28c880`: success
+- GitHub deployment status: success, but generated Vercel URL requires SSO and returned HTTP 302
 
-No live deployment was newly created or re-deployed in this session. Existing public URLs were live-tested, but updated local code still needs to be pushed and deployed to Render.
+Updated code is pushed and the GitHub-triggered deployment completed, but that deployment URL is SSO-protected. Existing Render services remain accessible and tested; the new commit has not been confirmed on Render.
