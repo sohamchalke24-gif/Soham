@@ -2,10 +2,12 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-COPY requirements-api.txt ./requirements-api.txt
-RUN pip install --no-cache-dir streamlit requests
+COPY requirements-ui.txt .
+RUN pip install --no-cache-dir -r requirements-ui.txt
 
 COPY ui.py ./
+RUN useradd --create-home appuser
+USER appuser
 
 EXPOSE 8501
 

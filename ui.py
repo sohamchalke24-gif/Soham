@@ -2,7 +2,9 @@ import os
 
 import requests
 import streamlit as st
+from dotenv import load_dotenv
 
+load_dotenv()
 
 API_URL = os.environ.get("API_URL", "http://localhost:8000")
 
@@ -25,14 +27,15 @@ charges = st.number_input(
 
 if st.button("Predict", type="primary"):
     try:
-        response = requests.post(
-            f"{API_URL.rstrip('/')}/predict",
-            json={
-                "tenure_months": int(tenure),
-                "monthly_charges_usd": float(charges),
-            },
-            timeout=10,
-        )
+        with st.spinner("Getting prediction..."):
+            response = requests.post(
+                f"{API_URL.rstrip('/')}/predict",
+                json={
+                    "tenure_months": int(tenure),
+                    "monthly_charges_usd": float(charges),
+                },
+                timeout=10,
+            )
         response.raise_for_status()
         result = response.json()
         label = "Likely to churn" if result["prediction"] == 1 else "Likely to stay"

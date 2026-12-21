@@ -1,74 +1,73 @@
 # End-to-End AI Deployment Capstone
 
-This project is a complete Week 1-4 starter: offline prediction, REST API, Streamlit UI, Docker containers, Compose setup, CI, and cloud deployment manifest. The included model is educational toy data and is not a validated real-world churn model.
+This repository contains an educational churn-prediction project with offline inference, a FastAPI REST API, a Streamlit UI, a separate React/Vite portfolio, Docker Compose, GitHub Actions, and a Render API blueprint.
 
-## Week 1: Packaging and API
+The included `toy-churn-1` model is for demonstration only. It is not a validated real-world churn model.
 
-- Model artifact: `model/model.json`
-- Preprocessing and inference: `engine.py`
-- Offline CLI: `predict.py`
-- Offline checks: `baseline.py`
-- API package: `app/main.py`
-- API implementation: `api.py`
+## Actual technology choices
 
-Endpoints:
-
-- `GET /health`: service liveness
-- `GET /ready`: model readiness and version
-- `POST /predict`: validated churn prediction
+- API: FastAPI (ASGI), served by Uvicorn
+- Model artifact: validated JSON at `model/model.json`
+- Prediction implementation: `engine.py`
+- Demo UI: Streamlit at `ui.py`
+- Portfolio: React + Vite under `src/`
+- Database: none configured or required by current features
+- Flask and Joblib: not used
 
 ## Local setup
 
-Python 3.10 or newer is required.
+Python 3.10+ and Node.js are required.
 
 ```powershell
+Copy-Item .env.example .env
 python -m pip install -r requirements.txt
 python baseline.py
 python predict.py 12 70
 python -m pytest -q
 ```
 
-## Run the API
+`.env` supports `API_URL` for the Streamlit UI and optional `MODEL_PATH` for a local trusted JSON model. Do not commit `.env`; `.env.example` is safe to commit.
+
+## Start API and Streamlit
+
+Terminal 1:
 
 ```powershell
-python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open API docs at `http://localhost:8000/docs`.
+Terminal 2:
 
-Example prediction:
+```powershell
+python -m streamlit run ui.py --server.port 8501
+```
+
+- API docs: `http://localhost:8000/docs`
+- Streamlit UI: `http://localhost:8501`
+- Health: `http://localhost:8000/health`
+- Readiness: `http://localhost:8000/ready`
+
+Example request:
 
 ```powershell
 Invoke-RestMethod -Method Post -Uri "http://localhost:8000/predict" -ContentType "application/json" -Body '{"tenure_months":12,"monthly_charges_usd":70}'
 ```
 
-## Week 2: Streamlit frontend
+## React portfolio
 
-Run the API and frontend in separate terminals:
-
-```powershell
-python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
-python -m streamlit run ui.py --server.port 8501
-```
-
-Open `http://localhost:8501`. Set `API_URL` to use a hosted or remote API:
+The React portfolio is independent of the churn API.
 
 ```powershell
-$env:API_URL="http://localhost:8000"
+npm ci
+npm run dev
+npm run build
 ```
 
-The UI displays API errors and unreachable-server messages.
+Vite prints a local development URL. Production static assets are generated in `dist/`.
 
-## Week 3: Docker
+## Docker
 
-Build and run the API:
-
-```powershell
-docker build -t churn-api .
-docker run --rm -p 8000:8000 churn-api
-```
-
-Build and run both services with Compose:
+Build and run both services:
 
 ```powershell
 docker compose up --build
@@ -77,57 +76,38 @@ docker compose up --build
 - API: `http://localhost:8000`
 - Streamlit: `http://localhost:8501`
 
-Stop the containers:
+To use alternate host ports:
+
+```powershell
+$env:API_PORT="18000"
+$env:UI_PORT="18501"
+docker compose up --build
+```
+
+Stop only this Compose project:
 
 ```powershell
 docker compose down
 ```
 
-## Week 4: CI and deployment
+## CI
 
-Push this repository to GitHub to run `.github/workflows/ci.yml`. The workflow installs dependencies, runs offline checks, and executes tests on every push or pull request.
+GitHub Actions workflow `.github/workflows/ci.yml` installs Python dependencies, executes offline checks, and runs pytest on pushes and pull requests.
 
-For Render:
+## Render deployment
 
-1. Push the repository to GitHub.
-2. Create a new Web Service or Blueprint in Render.
-3. Select this repository.
-4. Use `Dockerfile`, port `8000`, and health check `/health`.
-5. Deploy and test the generated public URL.
+`render.yaml` deploys the FastAPI Docker service. Configure the repository root, Dockerfile, and `/health` health check. For a separate Streamlit service, use `Dockerfile.ui` and set `API_URL` to the public API origin.
 
-`render.yaml` contains an API deployment blueprint. Deployment credentials and a public URL must be created by the student; they cannot be bundled in this repository.
+Existing public URLs (verify before sharing):
 
-For a public Streamlit service, deploy `Dockerfile.ui` as a second service and set `API_URL` to the public API URL.
+- API: https://soham-35g8.onrender.com
+- Streamlit: https://soham-ui.onrender.com
+- API docs: https://soham-35g8.onrender.com/docs
+
+Hosting free-tier availability, limits, and dashboard configuration can change; confirm current settings and costs in the hosting account. No deployment credentials belong in the repository.
 
 ## Model replacement
 
-Replace `model/model.json` with your own trusted trained artifact and exact preprocessing metadata. Keep the feature order unchanged unless `engine.py` is updated and tests cover the new contract. The API must only load trusted local artifacts. Do not commit secrets or unsafe pickle/joblib files.
+Use the expected feature order `tenure_months`, `monthly_charges_usd` and the schema documented in `MODEL_CARD.md`. The artifact is loaded once when the application starts and validated. Never load untrusted serialized model files. Do not claim real-world value until a trained model has been evaluated and validated.
 
-See `MODEL_CARD.md` for model limitations and replacement requirements.
-
-## Deployed application
-
-- Public API: https://soham-35g8.onrender.com
-- API health: https://soham-35g8.onrender.com/health
-- API documentation: https://soham-35g8.onrender.com/docs
-- Public Streamlit UI: https://soham-ui.onrender.com
-- GitHub repository: https://github.com/sohamchalke24-gif/Soham
-
-The live API is running the included educational `toy-churn-1` artifact. Replace it with the user's validated trained model before presenting real retention predictions.
-
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+See [dev&dep.md](./dev&dep.md) for the full audit, Hinglish development/testing guide, and deployment checklist.
