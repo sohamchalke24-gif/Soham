@@ -98,14 +98,14 @@ GitHub Actions workflow `.github/workflows/ci.yml` installs Python dependencies,
 
 `render.yaml` deploys the FastAPI Docker service. Configure the repository root, Dockerfile, and `/health` health check. For a separate Streamlit service, use `Dockerfile.ui` and set `API_URL` to the public API origin.
 
-Existing public URLs (verify before sharing):
+Verified public URLs:
 
 - Portfolio: https://soham-gamma.vercel.app
-- API: https://soham-35g8.onrender.com
+- API: https://churn-prediction-api-mdjw.onrender.com
 - Streamlit: https://soham-ui.onrender.com
-- API docs: https://soham-35g8.onrender.com/docs
+- API docs: https://churn-prediction-api-mdjw.onrender.com/docs
 
-Hosting free-tier availability, limits, and dashboard configuration can change; confirm current settings and costs in the hosting account. No deployment credentials belong in the repository.
+The API and Streamlit services are deployed on Render's Free plan. Free instances can spin down after inactivity, delaying the first request. Hosting limits and pricing can change; confirm current settings in the dashboard. No deployment credentials belong in the repository.
 
 ## Model replacement
 

@@ -380,10 +380,10 @@ docker compose down
 
 This repository already has `render.yaml` for API container deployment. Existing public URLs are documented in `README.md`:
 
-- API: `https://soham-35g8.onrender.com`
+- API: `https://churn-prediction-api-mdjw.onrender.com`
 - Streamlit: `https://soham-ui.onrender.com`
 
-Existing Render services were live-checked: API health/readiness/prediction succeeded and Streamlit returned HTTP 200. GitHub triggered a successful Vercel Production deployment for the pushed commit. Its unique deployment URL redirects to Vercel SSO, but the project's stable production alias `https://soham-gamma.vercel.app` is public and serves the portfolio. No SSO policy was weakened.
+The new FastAPI service and the Streamlit service are deployed on Render's Free plan. The API `/health`, `/ready`, and valid `/predict` endpoints returned successfully; the public Streamlit app returned a prediction using the new API. Free instances can spin down after inactivity, delaying the first request. GitHub triggered a successful Vercel Production deployment for the pushed commit. Its unique deployment URL redirects to Vercel SSO, but the project's stable production alias `https://soham-gamma.vercel.app` is public and serves the portfolio. No SSO policy was weakened.
 
 Render API settings:
 
@@ -403,9 +403,9 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
 
 Streamlit separate service:
 
-1. Create second Render Web Service.
+1. Use a separate Render Web Service.
 2. Dockerfile: `./Dockerfile.ui`.
-3. Set `API_URL=https://soham-35g8.onrender.com`.
+3. Set `API_URL=https://churn-prediction-api-mdjw.onrender.com`.
 4. Expose port `8501`.
 
 React portfolio ko separately publish karna ho to static site build command `npm ci && npm run build`, publish directory `dist` use karein. Portfolio abhi churn API call nahi karta.
@@ -419,20 +419,20 @@ Do not assume public dashboard options are newer than documented. Hosting UI nam
 PowerShell:
 
 ```powershell
-Invoke-RestMethod "https://soham-35g8.onrender.com/health"
-Invoke-RestMethod "https://soham-35g8.onrender.com/ready"
+Invoke-RestMethod "https://churn-prediction-api-mdjw.onrender.com/health"
+Invoke-RestMethod "https://churn-prediction-api-mdjw.onrender.com/ready"
 
 $body = '{"tenure_months":12,"monthly_charges_usd":70}'
-Invoke-RestMethod -Method Post -Uri "https://soham-35g8.onrender.com/predict" `
+Invoke-RestMethod -Method Post -Uri "https://churn-prediction-api-mdjw.onrender.com/predict" `
   -ContentType "application/json" -Body $body
 ```
 
 Linux/macOS:
 
 ```bash
-curl -s https://soham-35g8.onrender.com/health
-curl -s https://soham-35g8.onrender.com/ready
-curl -s -X POST https://soham-35g8.onrender.com/predict \
+curl -s https://churn-prediction-api-mdjw.onrender.com/health
+curl -s https://churn-prediction-api-mdjw.onrender.com/ready
+curl -s -X POST https://churn-prediction-api-mdjw.onrender.com/predict \
   -H "Content-Type: application/json" \
   -d '{"tenure_months":12,"monthly_charges_usd":70}'
 ```
@@ -518,7 +518,7 @@ and Docker/runtime usage confirm removal is safe. Preserve test dependencies.
 - [x] Production deployment record created for the pushed commit.
 - [x] Public access verified through stable production domain `https://soham-gamma.vercel.app` (HTTP 200 and portfolio content).
 - [ ] Unique per-deployment preview URL remains SSO-protected; this is intentional and not required for public production access.
-- [ ] Render services redeployed to the new commit (existing Render API/UI remain live; no new Render deploy was confirmed).
+- [x] New Render Free API service deployed and verified; Streamlit's `API_URL` updated and redeployed.
 - [x] NPM advisories resolved.
 
 ### Actual test results
@@ -542,4 +542,4 @@ and Docker/runtime usage confirm removal is safe. Preserve test dependencies.
 - GitHub deployment status: success; unique deployment URL returns HTTP 302 to SSO
 - Vercel stable production alias: `https://soham-gamma.vercel.app` returned HTTP 200 and rendered the portfolio
 
-Updated code is pushed and its Vercel Production deployment completed. The per-deployment preview URL requires SSO, while the stable public production alias is accessible. Existing Render API/UI services remain accessible and tested; deployment of this new commit to Render was not confirmed.
+Updated code is pushed; Vercel Production and both Render Free services are deployed. The per-deployment Vercel preview URL requires SSO, while the stable public production alias is accessible. The new Render API's health, readiness, prediction, and Streamlit-to-API flow were verified. Render Free instances may spin down after inactivity.
